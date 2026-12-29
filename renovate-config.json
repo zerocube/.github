@@ -1,0 +1,44 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Shared public Renovate preset for zerocube repositories. Extend it with \"local>zerocube/.github:renovate-config\" and keep repo-specific settings (schedules, groups, pinned exclusions) in each repo's own renovate.json.",
+  "extends": [
+    "config:recommended"
+  ],
+  "assignees": [
+    "jkueh"
+  ],
+  "timezone": "Australia/Melbourne",
+  "minimumReleaseAge": "3 days",
+  "platformAutomerge": false,
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "labels": [
+      "security"
+    ]
+  },
+  "osvVulnerabilityAlerts": true,
+  "packageRules": [
+    {
+      "description": "Renovate automerges patch and minor updates, never major. platformAutomerge is false, so Renovate merges the PR itself once every check on the branch has passed, rather than relying on GitHub's native auto-merge (which could merge before CI runs on repos without required checks).",
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "automerge": true
+    },
+    {
+      "description": "Home Assistant versions are year.month.patch, so a 'minor' update is the monthly release, which needs a review. Only patch updates are automerged.",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "homeassistant/home-assistant",
+        "ghcr.io/home-assistant/home-assistant"
+      ],
+      "matchUpdateTypes": [
+        "minor"
+      ],
+      "automerge": false
+    }
+  ]
+}
